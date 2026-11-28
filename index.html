@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEYOND THE LIGHT | LUMINA ART LAB</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+:root {
+  --bg: #050912;
+  --panel: #101c2d;
+  --cyan: #8ceaff;
+  --blue: #246da4;
+  --white: #f5f8ff;
+  --muted: #a9b9cc;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: "Gmarket Sans", "맑은 고딕", sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+p { line-height: 1.8; }
+section { scroll-margin-top: 90px; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 20px 7%;
+  background: rgba(5, 9, 18, 0.96);
+  border-bottom: 1px solid #29445e;
+}
+.logo {
+  color: var(--cyan);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 13px;
+}
+nav a:hover { color: var(--cyan); }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+  padding: 90px 7%;
+  background:
+    radial-gradient(ellipse at 75% 50%, #194b72 0%,
+    #10263e 28%, #080f1d 55%, #050912 80%);
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 2px solid rgba(140, 234, 255, 0.65);
+  box-shadow: 0 0 28px #278bc9, inset 0 0 28px #1a5d91;
+  transform: perspective(800px) rotateY(-12deg);
+}
+.hero::before {
+  width: 43%;
+  height: 72%;
+  right: 8%;
+  top: 14%;
+}
+.hero::after {
+  width: 32%;
+  height: 58%;
+  right: 13%;
+  top: 21%;
+  opacity: 0.7;
+}
+.hero-content { position: relative; max-width: 850px; }
+.eyebrow {
+  color: var(--cyan);
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+h1 {
+  font-size: clamp(54px, 9vw, 140px);
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+  margin: 24px 0;
+  text-shadow: 0 0 35px #22668c;
+}
+h2 {
+  font-size: clamp(30px, 4vw, 52px);
+  margin: 12px 0 24px;
+}
+h3 { font-size: 24px; }
+.muted { color: var(--muted); }
+.button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 15px 26px;
+  border: 1px solid var(--cyan);
+  background: var(--cyan);
+  color: #06101d;
+  font-weight: 800;
+}
+.button:hover { background: white; }
+
+.content-section { padding: 85px 7%; }
+.panel {
+  background: var(--panel);
+  border-block: 1px solid #29445e;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+.card {
+  min-height: 190px;
+  padding: 26px;
+  border: 1px solid #34516b;
+  border-top: 2px solid var(--cyan);
+  background: linear-gradient(145deg, #1b3b57, #0a1322 70%);
+  transition: transform 0.25s;
+}
+.card:hover { transform: translateY(-5px); }
+.card span {
+  color: var(--cyan);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.card h3 { margin: 30px 0 8px; }
+
+.ticket-box {
+  max-width: 850px;
+  padding: 30px;
+  border: 1px solid var(--cyan);
+  background: linear-gradient(135deg, #17334e, #080f1b);
+  box-shadow: 0 0 35px #102e48;
+}
+.ticket-box .button { font-size: 16px; }
+footer {
+  padding: 30px 7%;
+  color: var(--muted);
+  border-top: 1px solid #29445e;
+}
+
+.back-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--cyan);
+  border-radius: 50%;
+  background: #0b1b2d;
+  color: var(--cyan);
+  font-size: 25px;
+  box-shadow: 0 0 18px #287ca7;
+}
+.back-top:hover { background: var(--cyan); color: var(--bg); }
+
+dialog {
+  width: min(92%, 480px);
+  padding: 28px;
+  color: var(--white);
+  background: #101c2d;
+  border: 1px solid var(--cyan);
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.75); }
+dialog label { display: block; margin: 16px 0; }
+dialog input, dialog select {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+}
+.close-button {
+  padding: 14px 20px;
+  margin-top: 18px;
+  background: transparent;
+  color: white;
+  border: 1px solid #71859b;
+}
+#bookingResult { color: var(--cyan); }
+
+@media (max-width: 700px) {
+  .hero { min-height: 70vh; }
+  .hero::before, .hero::after { opacity: 0.35; }
+  .grid { grid-template-columns: 1fr; }
+  .content-section { padding: 55px 6%; }
+  nav { gap: 12px; }
+}
+</style>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<header>
+  <a class="logo" href="#home">LUMINA ART LAB</a>
+  <nav>
+    <a href="#about">ABOUT</a>
+    <a href="#experience">EXPERIENCE</a>
+    <a href="#film">FILM</a>
+    <a href="#ticket">TICKET</a>
+    <a href="#location">LOCATION</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero">
+<div class="hero-video-wrap">
+  <video class="hero-video active" autoplay muted playsinline>
+    <source src="./videos/hero.mp4.mp4" type="video/mp4">
+  </video>
+
+  <video class="hero-video" muted playsinline>
+    <source src="./videos/hero.mp4.mp4" type="video/mp4">
+  </video>
+</div>
+<video class="hero-orb" autoplay muted playsinline>
+  <source src="./videos/orb.mp4.mov" type="video/mp4">
+</video>
+    <div class="hero-content">
+      <p class="eyebrow">IMMERSIVE MEDIA ART EXHIBITION</p>
+      <h1>BEYOND<br>THE LIGHT</h1>
+      <h2>빛 너머의 감각</h2>
+      <p class="muted">2027.03.01 – 05.31</p>
+      <a class="button" href="#ticket">전시 정보 보기</a>
+    </div>
+    <a class="hero-scroll" href="#about">
+  SCROLL <span>↓</span>
+</a>
+  </section>
+
+<section id="about" class="content-section panel">
+  <div class="about-visual">
+    <img src="imgs/about.png" alt="전시 공간">
+  </div>
+
+  <div class="about-overlay"></div>
+
+  <div class="about-poster-content">
+    <p class="eyebrow">01 / THE EXHIBITION</p>
+    <h2>빛으로<br>들어가는 순간</h2>
+    <p class="about-description">
+      빛과 공간, 시간과 감정이 만나는 몰입형 미디어아트 전시입니다.
+    </p>
+    <p class="about-keywords">LIGHT / SPACE / EMOTION</p>
+  </div>
+</section>
+
+<section id="experience" class="content-section">
+  <p class="eyebrow">02 / EXPERIENCE</p>
+  <h2>세 가지 감각의 공간</h2>
+  <p class="experience-intro">
+  빛의 흐름을 따라 서로 다른 세 가지 공간을 만나보세요.
+</p>
+
+  <div class="grid">
+    <article class="card">
+      <img class="zone-image" src="imgs/zone01.png"
+           alt="푸른 빛으로 표현한 자연의 공간">
+      <span>ZONE 01</span>
+      <h3>자연의 빛</h3>
+      <p class="muted">빛으로 재현한 숲의 풍경</p>
+    </article>
+
+    <article class="card">
+      <img class="zone-image" src="imgs/zone02.png"
+           alt="시간의 흐름을 표현한 빛의 공간">
+      <span>ZONE 02</span>
+      <h3>시간의 조각</h3>
+      <p class="muted">빛과 시간이 교차하는 공간</p>
+    </article>
+
+    <article class="card">
+      <img class="zone-image" src="imgs/zone03.png"
+           alt="다채로운 색으로 표현한 감정의 공간">
+      <span>ZONE 03</span>
+      <h3>감정의 색</h3>
+      <p class="muted">꽃과 색으로 물드는 감각</p>
+    </article>
+  </div>
+</section>
+
+  <section id="film" class="content-section panel">
+  <p class="eyebrow">03 / FILM</p>
+  <h2>전시 영상 갤러리</h2>
+
+  <div class="grid">
+    <article class="card film-vertical">
+      <span>FILM 02</span>
+      <h3>TEASER</h3>
+      <video controls playsinline preload="metadata">
+        <source src="videos/teaser.mp4" type="video/mp4">
+        영상을 재생할 수 없습니다.
+      </video>
+      
+    </article>
+
+    <article class="card">
+      <span>FILM 01</span>
+      <h3>BRAND FILM</h3>
+      <video controls playsinline preload="metadata">
+        <source src="videos/brand-film.mp4" type="video/mp4">
+        영상을 재생할 수 없습니다.
+      </video>
+    </article>
+
+    <article class="card film-vertical">
+      <span>FILM 03</span>
+      <h3>EXPERIENCE FILM</h3>
+      <video controls playsinline preload="metadata">
+        <source src="videos/experience-film.mp4" type="video/mp4">
+        영상을 재생할 수 없습니다.
+      </video>
+    </article>
+
+    <article class="card film-vertical">
+      <span>FILM 04</span>
+      <h3>TICKET AD</h3>
+      <video controls playsinline preload="metadata">
+        <source src="videos/ticket-ad.mp4" type="video/mp4">
+        영상을 재생할 수 없습니다.
+      </video>
+    </article>
+  </div>
+</section>
+ <section id="ticket" class="content-section">
+  <div class="ticket-location-grid">
+
+    <div class="ticket-column">
+      <p class="eyebrow">04 / TICKET</p>
+      <h2>전시 관람 안내</h2>
+
+      <div class="ticket-box">
+        <p>2027.03.01 - 05.31</p>
+        <p>루미나 미디어아트센터 · 광주</p>
+        <p>10:00 - 19:00 / 입장 마감 18:00</p>
+        <p>매주 월요일 휴관 (공휴일 제외)</p>
+        <p>일반 20,000원 / 청소년 15,000원</p>
+        <p class="eyebrow">일반 사전 예매 20% 할인</p>
+        <button class="button" id="bookingOpen" type="button">지금 예매하기</button>
+      </div>
+    </div>
+
+    <div class="location-column"id="location">
+      <p class="eyebrow">05 / LOCATION</p>
+      <h2>전시장 위치</h2>
+
+      <article class="location-box">
+        <p>루미나 미디어아트센터</p>
+
+        <iframe
+          title="전시장 위치 지도"
+          src="https://maps.google.com/maps?q=광주광역시%20서구%20치평동%201159-2&output=embed"
+          loading="lazy">
+        </iframe>
+
+        <a class="button"
+           href="https://www.google.com/maps/search/?api=1&query=광주광역시%20서구%20치평동%201159-2"
+           target="_blank" rel="noopener noreferrer">
+          지도에서 보기
+        </a>
+      </article>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer>© LUMINA ART LAB</footer>
+
+<a href="#home" class="back-top" aria-label="페이지 맨 위로" title="맨 위로">↑</a>
+
+<dialog id="bookingDialog">
+  <h2>전시 예매 안내</h2>
+  <p>BEYOND THE LIGHT</p>
+  <form id="bookingForm">
+    <label>
+      관람 날짜
+      <input type="date" id="visitDate" min="2027-03-01" max="2027-05-31" required>
+    </label>
+    <label>
+      관람권
+      <select id="ticketType">
+        <option value="16000">일반 사전 예매 16,000원</option>
+        <option value="15000">청소년 15,000원</option>
+      </select>
+    </label>
+    <label>
+      인원
+      <input type="number" id="ticketCount" min="1" max="10" value="1" required>
+    </label>
+    <p id="totalPrice">합계 16,000원</p>
+    <button class="button" type="submit">예매 정보 확인</button>
+    <button class="close-button" id="bookingClose" type="button">닫기</button>
+    <p id="bookingResult" role="status"></p>
+  </form>
+</dialog>
+
+
+<script src="js/script.js"></script>
+</body>
+</html>
